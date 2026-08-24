@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- ===== HEAD ===== -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刘思远 · PUBG MOBILE 非洲发行实习答辩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat+Brush&family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme:{
+    extend:{
+      colors:{
+        bg:"#0A0A0A", fg:"#F5F5F0",
+        card:"#141414", border:"#262626",
+        primary:"#FFD60A", pink:"#FF4D8D",
+        cyan:"#4DE1FF", lime:"#B6FF3C", muted:"#8A8A85"
+      },
+      fontFamily:{
+        brush:['"Permanent Marker"','cursive'],
+        hand:['"Caveat"','cursive'],
+        sans:['"Space Grotesk"','system-ui','sans-serif'],
+        mono:['"JetBrains Mono"','monospace']
+      }
+    }
+  }
+}
+</script>
+</head>
+<body class="bg-bg text-fg font-sans overflow-x-hidden">
+
+<!-- ===== HTML ===== -->
+<!-- FILE:index.html -->
+<!-- 滚动进度条 -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- 顶部导航 -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-logo-dot"></span> YOUNA<span class="nav-logo-sub">/portfolio</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" data-nav="hero"><span>00</span> Intro</a></li>
+      <li><a href="#overview" data-nav="overview"><span>01</span> Overview</a></li>
+      <li><a href="#part1" data-nav="part1"><span>02</span> BD 管线</a></li>
+      <li><a href="#leti" data-nav="leti"><span>03</span> Leti Arts</a></li>
+      <li><a href="#youth" data-nav="youth"><span>04</span> 年轻化</a></li>
+    </ul>
+    <button id="nav-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<!-- 自定义光标 -->
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+<!-- 回到顶部 -->
+<button id="to-top" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4l7 8h-4v8h-6v-8H5z" fill="#0A0A0A"/></svg>
+</button>
+
+<div class="mx-auto relative" style="max-width:1440px">
+  <main id="app"></main>
+</div>
+<!-- /FILE:index.html -->
+
+<style>
+/* ===== STYLE ===== */
+/* FILE:style.css */
+html{scroll-behavior:smooth}
+body{background:#0A0A0A;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    radial-gradient(rgba(255,214,10,0.04) 1px, transparent 1px);
+  background-size: 32px 32px, 96px 96px;
+  background-position: 0 0, 16px 16px;
+}
+main{position:relative;z-index:1}
+
+.font-brush{font-family:"Permanent Marker",cursive;letter-spacing:.5px}
+.font-hand{font-family:"Caveat",cursive}
+
+/* 荧光笔刷高亮：整体填充色块 */
+.hl,.hl-pink,.hl-cyan,.hl-lime{
+  color:#0A0A0A;padding:.05em .3em;border-radius:4px;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  display:inline;
+}
+.hl{background:#FFD60A}
+.hl-pink{background:#FF4D8D}
+.hl-cyan{background:#4DE1FF}
+.hl-lime{background:#B6FF3C}
+
+/* 手绘边框卡片 */
+.doodle-card{
+  position:relative;background:#141414;border:2px solid #F5F5F0;
+  border-radius:18px 22px 20px 24px / 22px 18px 24px 20px;
+  padding:1.5rem;transition:transform .3s ease;
+}
+.doodle-card:hover{transform:translate(-3px,-3px) rotate(-.5deg)}
+.doodle-card::after{
+  content:"";position:absolute;inset:6px -6px -6px 6px;
+  border:2px solid #FFD60A;border-radius:inherit;z-index:-1;
+  border-radius:20px 18px 24px 22px / 24px 22px 18px 20px;
+}
+.doodle-card.pink::after{border-color:#FF4D8D}
+.doodle-card.cyan::after{border-color:#4DE1FF}
+.doodle-card.lime::after{border-color:#B6FF3C}
+
+.tag{
+  display:inline-block;border:1.5px solid #F5F5F0;padding:.1em .7em;
+  border-radius:999px;font-family:"Caveat",cursive;font-weight:700;font-size:1.05rem;
+  transform:rotate(-2deg);background:#0A0A0A;
+}
+.tag.y{background:#FFD60A;color:#0A0A0A;border-color:#FFD60A}
+.tag.p{background:#FF4D8D;color:#0A0A0A;border-color:#FF4D8D}
+.tag.c{background:#4DE1FF;color:#0A0A0A;border-color:#4DE1FF}
+.tag.l{background:#B6FF3C;color:#0A0A0A;border-color:#B6FF3C}
+
+/* 手写下划线 */
+.underline-brush{position:relative;display:inline-block}
+.underline-brush::after{
+  content:"";position:absolute;left:-4%;right:-4%;bottom:-.15em;height:.35em;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><path d='M2 12 Q60 2 150 10 T298 8' stroke='%23FFD60A' stroke-width='6' fill='none' stroke-linecap='round'/></svg>") center/100% 100% no-repeat;
+}
+
+/* 星星旋转 */
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.star-spin{animation:spin-slow 12s linear infinite;display:inline-block;transform-origin:center}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.floaty{animation:floaty 4s ease-in-out infinite}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Section number badge */
+.sec-num{
+  font-family:"Permanent Marker",cursive;font-size:clamp(60px,10vw,120px);
+  -webkit-text-stroke:2px #FFD60A;color:transparent;line-height:.9;
+}
+
+/* number counter */
+.stat-num{font-family:"Permanent Marker",cursive;color:#FFD60A;line-height:1;
+  text-shadow: 3px 3px 0 #FF4D8D;}
+
+/* funnel step */
+.funnel-step{
+  position:relative;background:#141414;border:2px solid #262626;border-radius:14px;
+  padding:1rem 1.2rem;transition:.3s;
+}
+.funnel-step:hover{border-color:#FFD60A;transform:translateX(6px);background:#1a1a10}
+
+/* hero title */
+.hero-name{
+  font-family:"Permanent Marker",cursive;
+  font-size:clamp(72px,15vw,220px);line-height:.88;letter-spacing:-2px;
+  color:#F5F5F0;
+  text-shadow: 6px 6px 0 #FFD60A, 12px 12px 0 #FF4D8D;
+}
+
+/* rotate helpers */
+.rot-l{transform:rotate(-3deg)}
+.rot-r{transform:rotate(2deg)}
+
+/* scribble arrow line */
+.dashed-line{
+  background-image:linear-gradient(90deg,#FFD60A 50%,transparent 0);
+  background-size:14px 2px;background-repeat:repeat-x;
+  background-position:0 50%;height:2px;
+}
+
+/* tiny stars scattered */
+.mini-star{position:absolute;pointer-events:none}
+
+/* pill number */
+.step-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;background:#FFD60A;color:#0A0A0A;
+  font-family:"Permanent Marker",cursive;font-size:20px;
+  box-shadow:3px 3px 0 #FF4D8D;
+}
+
+/* photo frame */
+.photo-frame{
+  position:relative;aspect-ratio:3/4;overflow:hidden;
+  border:3px solid #F5F5F0;border-radius:14px 22px 16px 24px / 20px 14px 24px 18px;
+  box-shadow:8px 8px 0 #FFD60A, 16px 16px 0 #FF4D8D;
+  transform:rotate(2deg);transition:transform .4s ease;
+}
+.photo-frame:hover{transform:rotate(-1deg) scale(1.02)}
+
+/* horizontal timeline */
+.timeline-h{
+  display:flex;flex-wrap:nowrap;align-items:stretch;gap:0;
+  overflow-x:auto;padding:1rem 0 1.5rem;
+  scrollbar-width:thin;scrollbar-color:#FFD60A #141414;
+}
+.timeline-h::-webkit-scrollbar{height:6px}
+.timeline-h::-webkit-scrollbar-thumb{background:#FFD60A;border-radius:3px}
+.tl-item{
+  flex:0 0 auto;min-width:170px;display:flex;flex-direction:column;
+  align-items:center;position:relative;padding-top:22px;
+}
+.tl-dot{
+  width:18px;height:18px;border-radius:50%;
+  box-shadow:0 0 0 4px #0A0A0A, 0 0 0 6px #262626;
+  position:relative;z-index:2;
+}
+.tl-item::before{
+  content:"";position:absolute;left:50%;top:30px;
+  width:100%;height:2px;background:#262626;z-index:1;
+}
+.tl-item:last-child::before{display:none}
+.tl-card{
+  margin-top:16px;background:#141414;border:2px solid #262626;
+  border-radius:12px;padding:.75rem 1rem;text-align:center;min-width:150px;
+  transition:.3s;
+}
+.tl-card:hover{border-color:#FFD60A;transform:translateY(-4px)}
+.tl-arrow{flex:0 0 auto;width:44px;display:flex;align-items:center;padding-top:22px;opacity:.6}
+@media(max-width:768px){
+  .timeline-h{flex-direction:column;gap:.5rem}
+  .tl-item{min-width:0;width:100%;flex-direction:row;align-items:center;gap:1rem;padding-top:0}
+  .tl-item::before{display:none}
+  .tl-card{margin-top:0;text-align:left;flex:1}
+  .tl-arrow{display:none}
+}
+
+/* gap card - 手写笔刷字风格问号 */
+.gap-card{
+  position:relative;background:#141414;border:2px dashed #F5F5F0;
+  border-radius:16px;padding:2rem 1.5rem;text-align:center;
+  transition:.3s;
+}
+.gap-card:hover{border-style:solid;transform:translate(-2px,-4px)}
+.gap-num{
+  font-family:"Permanent Marker",cursive;font-size:3.5rem;
+  color:#FFD60A;line-height:1;margin-bottom:.5rem;
+  text-shadow:3px 3px 0 #FF4D8D;
+}
+
+/* ==== 新增交互样式 ==== */
+/* 隐藏原生光标（桌面） */
+@media(hover:hover) and (pointer:fine){
+  body, a, button, .doodle-card, .funnel-step, .tl-card, .gap-card{cursor:none}
+}
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);will-change:transform;mix-blend-mode:difference}
+#cursor-dot{width:8px;height:8px;border-radius:50%;background:#FFD60A;transition:width .2s,height .2s,background .2s}
+#cursor-ring{width:38px;height:38px;border:2px solid #FFD60A;border-radius:50%;
+  transition:width .25s ease,height .25s ease,border-color .25s,background .25s}
+#cursor-ring.hover{width:64px;height:64px;background:rgba(255,214,10,.15);border-color:#FF4D8D}
+#cursor-dot.hover{width:14px;height:14px;background:#FF4D8D}
+@media(hover:none),(pointer:coarse){#cursor-dot,#cursor-ring{display:none}}
+
+/* 滚动进度条 */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:9998;
+  background:linear-gradient(90deg,#FFD60A,#FF4D8D,#4DE1FF,#B6FF3C);
+  box-shadow:0 0 12px rgba(255,214,10,.6);transition:width .1s linear}
+
+/* 导航 */
+#nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9997;
+  width:min(1200px,calc(100vw - 24px));
+  background:rgba(10,10,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1.5px solid #262626;border-radius:999px;
+  transition:all .3s ease;opacity:0;transform:translate(-50%,-20px)}
+#nav.ready{opacity:1;transform:translateX(-50%)}
+#nav.scrolled{border-color:#FFD60A;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;gap:20px}
+.nav-logo{font-family:"Permanent Marker",cursive;font-size:20px;color:#F5F5F0;
+  display:flex;align-items:center;gap:8px;text-decoration:none;letter-spacing:1px}
+.nav-logo-dot{width:10px;height:10px;border-radius:50%;background:#FFD60A;
+  box-shadow:0 0 10px #FFD60A;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+.nav-logo-sub{font-family:"Caveat",cursive;font-weight:400;font-size:16px;color:#8A8A85;margin-left:4px}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{position:relative;display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:999px;font-size:14px;color:#F5F5F0;text-decoration:none;
+  font-family:"Space Grotesk",sans-serif;font-weight:500;transition:.25s}
+.nav-links a span{font-family:"JetBrains Mono",monospace;font-size:11px;color:#FFD60A;opacity:.7}
+.nav-links a:hover{background:#141414;color:#FFD60A}
+.nav-links a.active{background:#FFD60A;color:#0A0A0A}
+.nav-links a.active span{color:#0A0A0A;opacity:1}
+#nav-toggle{display:none;flex-direction:column;gap:4px;background:transparent;border:0;padding:6px}
+#nav-toggle span{width:22px;height:2px;background:#F5F5F0;border-radius:2px;transition:.3s}
+@media(max-width:768px){
+  #nav{width:calc(100vw - 16px);top:8px;border-radius:20px}
+  .nav-inner{padding:10px 16px}
+  .nav-logo{font-size:16px}.nav-logo-sub{display:none}
+  #nav-toggle{display:flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;margin-top:8px;
+    flex-direction:column;background:rgba(10,10,10,.95);border:1.5px solid #262626;
+    border-radius:16px;padding:10px;gap:4px;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;pointer-events:none}
+  #nav.open .nav-links{max-height:400px;pointer-events:auto}
+  #nav.open #nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  #nav.open #nav-toggle span:nth-child(2){opacity:0}
+  #nav.open #nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+}
+
+/* 回到顶部 */
+#to-top{position:fixed;right:22px;bottom:22px;z-index:9996;
+  width:48px;height:48px;border-radius:50%;background:#FFD60A;border:2px solid #0A0A0A;
+  box-shadow:4px 4px 0 #FF4D8D,0 0 0 2px #FFD60A;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transform:translateY(20px) rotate(0deg);
+  transition:all .35s cubic-bezier(.2,.7,.2,1)}
+#to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#to-top:hover{transform:translateY(-4px) rotate(-8deg);box-shadow:6px 6px 0 #FF4D8D,0 0 0 2px #FFD60A}
+
+/* Section id 顶部偏移（避免被 nav 挡） */
+section[id],footer[id]{scroll-margin-top:90px}
+
+/* 视差装饰：让 scatterStars 使用 --p 位移 */
+.mini-star{transform:translateY(var(--p,0px));transition:transform .1s linear}
+
+/* 卡片增强 hover — 覆盖原有 doodle-card:hover */
+.doodle-card{cursor:pointer}
+.doodle-card:hover{transform:translate(-4px,-6px) rotate(-.6deg);
+  box-shadow:6px 8px 0 rgba(255,214,10,.2)}
+.doodle-card.pink:hover{box-shadow:6px 8px 0 rgba(255,77,141,.25)}
+.doodle-card.cyan:hover{box-shadow:6px 8px 0 rgba(77,225,255,.25)}
+.doodle-card.lime:hover{box-shadow:6px 8px 0 rgba(182,255,60,.25)}
+
+/* 可折叠卡片 */
+.collapsible{position:relative}
+.collapsible .collapse-head{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.collapsible .collapse-toggle{
+  flex-shrink:0;width:32px;height:32px;border-radius:50%;
+  background:#0A0A0A;border:2px solid #FFD60A;color:#FFD60A;
+  font-family:"Permanent Marker",cursive;font-size:18px;
+  display:flex;align-items:center;justify-content:center;transition:.3s}
+.collapsible.open .collapse-toggle{transform:rotate(45deg);background:#FFD60A;color:#0A0A0A}
+.collapsible .collapse-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .3s;opacity:.4}
+.collapsible.open .collapse-body{max-height:1200px;opacity:1;margin-top:1rem}
+
+/* Hero name 3D 视差 */
+.hero-name{transition:text-shadow .2s ease}
+
+/* 页边浮标：section 序号（垂直条） */
+.page-indicator{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:9995;
+  display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.page-indicator .pi{width:8px;height:8px;border-radius:50%;background:#262626;
+  transition:.3s;pointer-events:auto;cursor:pointer;position:relative}
+.page-indicator .pi:hover,.page-indicator .pi.active{background:#FFD60A;transform:scale(1.4)}
+.page-indicator .pi::after{content:attr(data-label);position:absolute;left:18px;top:50%;
+  transform:translateY(-50%);white-space:nowrap;font-family:"Caveat",cursive;font-size:14px;color:#FFD60A;
+  opacity:0;transition:.3s;pointer-events:none}
+.page-indicator .pi:hover::after,.page-indicator .pi.active::after{opacity:1}
+@media(max-width:900px){.page-indicator{display:none}}
+
+/* 按钮/链接 hover 光标目标 */
+a,button{transition:transform .2s ease}
+/* /FILE:style.css */
+</style>
+
+<script>
+/* ===== DATA ===== */
+// FILE:data.js
+window.appData = {
+  profile:{
+    name:"刘思远",
+    en:"Youna",
+    tagline:"PUBG MOBILE 非洲发行实习生",
+    summary:"喜欢跟随热点进行内容脑暴，接受适应能力强，热爱社交善于倾听。",
+    timeline:[
+      {c:"字节",  r:"东南亚电商运营"},
+      {c:"麦当劳", r:"市场营销"},
+      {c:"美团",  r:"市场营销"},
+      {c:"雷火",  r:"市场营销"},
+      {c:"腾讯",  r:"PUBG MOBILE 发行"}
+    ]
+  },
+  overview:{
+    role:"PUBG MOBILE 非洲发行团队 · 实习生",
+    tasks:[
+      "负责 WOW 非洲生态拓展",
+      "搜集与筛选本地工作室、高校及游戏组织",
+      "建立资源库并推动重点工作室进入实际沟通与能力验证",
+      "参与非洲本地玩法与用户偏好研究，为 WOW 内容方向提供区域参考"
+    ],
+    shift:{
+      before:"搜集信息 → 核验正确性 → 执行",
+      after:"公开信息建立判断 → 作品与沟通验证 → 不一致就调整分级、合作方式与交付内容"
+    }
+  },
+  part1:{
+    steps:[
+      {k:"初始判断", c:"y", body:"通过 AI、Google 和应用商店 SEO 快速覆盖非洲主要游戏工作室；根据是否有 UGC、UE 或 Unity 经验判断合作优先级。"}
+    ],
+    gaps:[
+      {q:"近期活跃度？", hl:"pink"},
+      {q:"当前能力？",   hl:"cyan"},
+      {q:"有效回复率？", hl:"lime"}
+    ],
+    adjust:[
+      {k:"活跃度",   c:"y", body:"增加今年 Africa Games Week / Lagos Games Week / Game Jam 获奖名单的渠道。"},
+      {k:"能力判断", c:"c", body:"观看社媒 Trailer、Google Play、Steam，具备条件的亲自试玩。"},
+      {k:"触达",     c:"p", body:"用 LinkedIn 定位 Founder / CEO / Producer，加入 Discord 开发者社群，转 WhatsApp 长效跟进。"}
+    ],
+    stats:[
+      {n:"7", l:"核心市场"},
+      {n:"14", l:"工作室复筛"},
+      {n:"14", l:"高校资源"},
+      {n:"6", l:"本地组织"}
+    ]
+  },
+  leti:{
+    intro:"Leti Arts 是我主动发现并优先推进的 P0 工作室，来自加纳。",
+    presets:[
+      {k:"玩法预设", body:"根据堡垒之夜玩法 Fortnite：Karmzah: Blitz Racers，判断团队具备 UGC 玩法设计经验。"},
+      {k:"内容预设", body:"可做非洲超级英雄 IP 与文化内容的互动化表达。"},
+      {k:"生态预设", body:"具有实习生项目与高校链接资源，判断可培养更多本地创作者。"}
+    ],
+    questions:[
+      "为什么选择竞速跑酷？玩法是否综合考虑了非洲玩家偏好 / 团队能力 / IP 赋能？",
+      "使用了哪些 UEFN 设备、Verse 逻辑与自制资产？",
+      "上线后针对 DAU、收藏、留存是否有复盘？如何复用到下次 UGC 项目？",
+      "哪些能力可以迁移到移动端 WOW？"
+    ],
+    finding:"实际发现：1. Leti Arts 虽有 UEFN 项目上线经验，但目前对接团队对 UE / Unity 与复杂编辑器逻辑的准备度低于预期。2. 合作意愿积极，本地 IP、内容表达、高校资源仍有明显价值。",
+    adjust1:{
+      title:"调整 ①：从直接制作改为阶段验证",
+      phases:[
+        {k:"阶段 1", body:"完成 Mobile Editor 教程与基础模板，收集学习成本、功能卡点与官方支持需求。"},
+        {k:"阶段 2", body:"以现有 TDM Demo 作为最小能力测试，验证地图动线、出生点、胜负逻辑、移动端性能与版本迭代。"},
+        {k:"阶段 3", body:"根据 Demo 结果决定 Leti 适合成为独立制作方 / 联合制作方 / 或以高校培养和本地活动为主的生态合作方。"}
+      ]
+    },
+    adjust2:{
+      title:"调整 ②：稳定能力与动态内容需求分开",
+      body:"先验证稳定能力，再加载动态内容需求。",
+      branch:{
+        trunk:{k:"先验证稳定能力", items:["编辑器学习速度","基础循环理解","模板修改","移动端性能","反馈迭代","本地化表达"]},
+        leaf:{k:"再加载动态内容需求", items:["具体玩法","版本主题","本地 IP","传播需求"]}
+      }
+    },
+    learning:"P0-P3 解决的是 BD 沟通优先级，不能完全代替工作室的可能交付成熟度。为不同合作阶段设置明确任务门槛，按节点跟踪并评审交付质量 —— 只有完成当前任务，才继续投入下一阶段的 BD 与内部资源。"
+  },
+  youth:{
+    insight:[
+      {k:"内容驱动理解产品", body:"用户先在短视频、直播或创作者内容中看到一个有趣瞬间，再决定是否进入产品。"},
+      {k:"价值判断前置", body:"娱乐供给增加后，用户希望更快知道产品有什么不同、能获得什么、是否值得下载与学习成本。"},
+      {k:"内容表达身份认同", body:"年轻用户会复刻玩法、分享高光、使用社区梗，通过这些行为确认自己属于某个群体。"}
+    ],
+    values:[
+      {k:"即时层", c:"y", body:"枪感、击杀、载具、爆炸、残局反杀 —— 快速看懂，负责第一层吸引。"},
+      {k:"社交层", c:"p", body:"组队、救援、语音配合、朋友整活 —— 需要亲自参与才能形成社交体验。"},
+      {k:"深度层", c:"c", body:"段位、技术提升、战术决策 —— 长期积累，是留存与身份认同的核心。"},
+      {k:"扩展层", c:"l", body:"WOW 创意玩法、外观、本地文化地图 —— 扩大新奇、分享与自我表达空间。"}
+    ],
+    strategy:{
+      title:"短入口 · 深体验",
+      sub:"年轻化不是把 PUBG 整体做轻，而是调整价值呈现的顺序。",
+      steps:[
+        {n:"01", k:"内容触发兴趣", body:"用枪击/残局即时爽感 + WOW 抽象玩法 + \"67\" 这类玩家共识梗，吸引内容型与社交型用户。"},
+        {n:"02", k:"降低兴趣到体验的成本", body:"小包减少下载容量与等待流失；如平台允许，Playable 或轻量云游让用户下载前先体验一个核心动作。"},
+        {n:"03", k:"把短入口导回深体验", body:"完整 BR、WOW、组队关系与成长体系 —— 让用户不只消费一次内容，而是成为真正的 PUBG 玩家。"}
+      ]
+    },
+    funnel:[
+      {stage:"产生兴趣", mean:"内容切片 / 社区梗"},
+      {stage:"确认兴趣", mean:"Playable / 云游"},
+      {stage:"降低损耗", mean:"小包下载"},
+      {stage:"兑现爽点", mean:"快速玩法 / TDM"},
+      {stage:"长期留存", mean:"关系体系 / 段位"}
+    ],
+    postDownload:{
+      title:"下载后还需要解决的三个问题",
+      items:[
+        "用户能否直接回到吸引他下载的玩法，而不是进入首页重新寻找？",
+        "能否快速获得一次击杀、胜负或朋友互动？",
+        "是否通过组队、段位、持续内容和社区身份形成再次回来的理由？"
+      ]
+    },
+    signals:{
+      title:"根据用户停留的位置调整",
+      items:[
+        {sig:"内容播放提高但试玩率低", act:"内容有观看价值，却没有形成参与欲望"},
+        {sig:"试玩完成率高但下载率低", act:"需要优化小包、下载理由与试玩结果继承"},
+        {sig:"下载提高但完整玩法进入率低", act:"需要调整首页、新手路径与原内容直达"},
+        {sig:"完整玩法进入提高但 D7 未改善", act:"继续强化组队、成长与社区关系"}
+      ]
+    },
+    conclusion:"用即时爽感、抽象玩法和社区梗吸引年轻用户，用 Playable 或云游完成兴趣确认，用小包降低下载损耗，再通过完整玩法和关系体系将下载用户转化为长期玩家；最后根据每一段的实际数据，决定下一步优化什么。"
+  }
+};
+// /FILE:data.js
+</script>
+
+<script>
+/* ===== SCRIPT ===== */
+// FILE:render.js
+const SVG = {
+  star:(color="#FFD60A",size=28,rot=0)=>`<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="transform:rotate(${rot}deg)"><path fill="${color}" d="M12 1.5l2.9 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.3 5.5 21.2l1.8-7.3L1.6 9l7.5-.6z"/></svg>`,
+  starBurst:(color="#FF4D8D",size=40)=>`<svg viewBox="0 0 40 40" width="${size}" height="${size}"><g fill="${color}"><path d="M20 0l3 14 14 3-14 3-3 14-3-14-14-3 14-3z"/></g></svg>`,
+  arrow:(color="#FFD60A")=>`<svg viewBox="0 0 120 60" width="100%" height="60"><path d="M4 30 Q40 4 100 28" stroke="${color}" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="0"/><path d="M88 20 L104 30 L88 40" stroke="${color}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  arrowDown:(color="#FFD60A",size=60)=>`<svg viewBox="0 0 40 60" width="${size}" height="${size}"><path d="M20 4 Q10 20 20 32 Q30 44 20 54" stroke="${color}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 46 L20 56 L28 46" stroke="${color}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  circle:(color="#FF4D8D")=>`<svg viewBox="0 0 120 60" width="100%" height="100%" preserveAspectRatio="none"><ellipse cx="60" cy="30" rx="55" ry="24" stroke="${color}" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/></svg>`,
+  squiggle:(color="#4DE1FF")=>`<svg viewBox="0 0 200 20" width="100%" height="20"><path d="M2 10 Q20 0 40 10 T80 10 T120 10 T160 10 T198 10" stroke="${color}" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+  dots:(color="#B6FF3C")=>`<svg viewBox="0 0 80 80" width="80" height="80"><g fill="${color}"><circle cx="10" cy="10" r="3"/><circle cx="30" cy="14" r="3"/><circle cx="50" cy="8" r="3"/><circle cx="70" cy="16" r="3"/><circle cx="14" cy="34" r="3"/><circle cx="38" cy="40" r="3"/><circle cx="62" cy="34" r="3"/><circle cx="10" cy="60" r="3"/><circle cx="34" cy="66" r="3"/><circle cx="58" cy="62" r="3"/></g></svg>`,
+  scribble:(color="#FFD60A")=>`<svg viewBox="0 0 100 100" width="100" height="100"><path d="M10 20 Q30 5 50 20 T90 20 M10 40 Q30 55 50 40 T90 40 M10 60 Q30 45 50 60 T90 60 M10 80 Q30 95 50 80 T90 80" stroke="${color}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></svg>`
+};
+
+// 随机小星星装饰
+function scatterStars(count=8){
+  const colors=["#FFD60A","#FF4D8D","#4DE1FF","#B6FF3C","#F5F5F0"];
+  let html="";
+  for(let i=0;i<count;i++){
+    const c=colors[i%colors.length];
+    const s=10+Math.random()*18;
+    const top=Math.random()*90+2;
+    const left=Math.random()*95+1;
+    const rot=Math.random()*360;
+    const delay=Math.random()*3;
+    html+=`<div class="mini-star floaty" style="top:${top}%;left:${left}%;--r:${rot}deg;animation-delay:${delay}s">${SVG.star(c,s,rot)}</div>`;
+  }
+  return html;
+}
+
+function sectionTag(en,zh){
+  return `<div class="flex items-center gap-3 mb-6">
+    <span class="tag y">${en}</span>
+    <span class="dashed-line flex-1"></span>
+    <span class="font-hand text-2xl text-muted">${zh}</span>
+  </div>`;
+}
+
+// ---------- HERO ----------
+function renderHero(p){
+  const colors=["#FFD60A","#FF4D8D","#4DE1FF","#B6FF3C","#F5F5F0"];
+  const tl=p.timeline.map((t,i)=>`
+    <div class="tl-item reveal" style="animation-delay:${i*.1}s">
+      <div class="tl-dot" style="background:${colors[i]}"></div>
+      <div class="tl-card">
+        <div class="font-brush text-xl md:text-2xl" style="color:${colors[i]}">${t.c}</div>
+        <div class="font-hand text-base md:text-lg text-fg/80 mt-1">${t.r}</div>
+      </div>
+    </div>
+    ${i<p.timeline.length-1?`<div class="tl-arrow">${SVG.arrow("#FFD60A")}</div>`:""}
+  `).join("");
+  return `
+  <section class="relative px-5 md:px-10 pt-14 pb-24 overflow-hidden">
+    ${scatterStars(14)}
+    <div class="flex items-center gap-3 mb-8 relative z-10">
+      <span class="w-3 h-3 rounded-full bg-primary"></span>
+      <span class="w-3 h-3 rounded-full bg-pink"></span>
+      <span class="w-3 h-3 rounded-full bg-cyan"></span>
+      <span class="font-mono text-xs text-muted ml-2">// PORTFOLIO · 2026</span>
+      <span class="flex-1 dashed-line"></span>
+      <span class="font-hand text-primary text-xl">scroll ↓</span>
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="font-hand text-2xl md:text-3xl text-primary mb-2 rot-l inline-block">Hi there ! 我是 —</div>
+
+      <div class="mt-4">
+        <h1 class="hero-name">${p.name}</h1>
+        <div class="font-brush text-primary text-3xl md:text-5xl mt-4 rot-r">${p.en}</div>
+        <div class="mt-8 max-w-2xl">
+          <p class="text-xl md:text-2xl leading-relaxed">
+            <span class="underline-brush">${p.tagline}</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-14 doodle-card reveal max-w-3xl">
+        <div class="font-brush text-2xl mb-3 flex items-center gap-2">
+          <span class="star-spin">${SVG.star("#FFD60A",22)}</span> 个人总结 / ABOUT ME
+        </div>
+        <p class="text-lg md:text-xl leading-relaxed text-fg/90">${p.summary}</p>
+      </div>
+
+      <div class="mt-20">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="tag y">EXPERIENCE</span>
+          <span class="dashed-line flex-1"></span>
+          <span class="font-hand text-2xl text-muted">实习经历</span>
+        </div>
+        <div class="timeline-h">${tl}</div>
+      </div>
+    </div>
+
+    <div class="absolute right-4 md:right-10 top-24 opacity-70 hidden md:block">${SVG.scribble("#FFD60A")}</div>
+    <div class="absolute left-4 bottom-10 opacity-70 hidden md:block">${SVG.dots("#B6FF3C")}</div>
+  </section>`;
+}
+
+// ---------- OVERVIEW ----------
+function renderOverview(o){
+  const tasks=o.tasks.map((t,i)=>`
+    <li class="flex gap-3 items-start">
+      <span class="step-pill" style="width:32px;height:32px;font-size:14px;flex-shrink:0">${String(i+1).padStart(2,"0")}</span>
+      <span class="pt-1">${t}</span>
+    </li>`).join("");
+  return `
+  <section class="relative px-5 md:px-10 py-20 border-t border-border">
+    <div class="max-w-6xl mx-auto">
+      ${sectionTag("00 / OVERVIEW","工作概览")}
+      <h2 class="font-brush text-4xl md:text-6xl mb-3">
+        我在 <span class="hl">PUBG MOBILE 非洲发行</span> 做了什么？
+      </h2>
+      <div class="font-hand text-2xl text-muted mb-10">${o.role}</div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="doodle-card reveal">
+          <div class="font-brush text-2xl text-primary mb-4">▍ 核心工作</div>
+          <ul class="space-y-3 text-fg/90">${tasks}</ul>
+        </div>
+
+        <div class="doodle-card pink reveal">
+          <div class="font-brush text-2xl mb-4" style="color:#FF4D8D">▍ 思维进化</div>
+          <div class="mb-4">
+            <div class="font-hand text-xl text-muted mb-1">before →</div>
+            <p class="text-fg/70 line-through decoration-pink decoration-2">${o.shift.before}</p>
+          </div>
+          <div class="my-3">${SVG.arrowDown("#FFD60A",40)}</div>
+          <div>
+            <div class="font-hand text-xl text-primary mb-1">after ↓</div>
+            <p class="text-lg leading-relaxed"><span class="hl">${o.shift.after}</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// ---------- PART 1 ----------
+function renderPart1(d){
+  const initial=d.steps[0];
+  const gapColors={pink:"#FF4D8D",cyan:"#4DE1FF",lime:"#B6FF3C",y:"#FFD60A"};
+  const gaps=d.gaps.map((g,i)=>`
+    <div class="gap-card reveal">
+      <div class="gap-num">0${i+1}</div>
+      <div class="font-brush text-2xl md:text-3xl" style="color:${gapColors[g.hl]}">${g.q}</div>
+    </div>`).join("");
+  const adj=d.adjust.map((a,i)=>`
+    <div class="doodle-card ${a.c==='y'?'':a.c==='p'?'pink':a.c==='c'?'cyan':'lime'} reveal">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="step-pill">${String(i+1).padStart(2,"0")}</span>
+        <span class="font-brush text-2xl">${a.k}</span>
+      </div>
+      <p class="text-fg/85 leading-relaxed">${a.body}</p>
+    </div>`).join("");
+  const stats=d.stats.map(s=>`
+    <div class="text-center reveal">
+      <div class="stat-num text-6xl md:text-7xl">${s.n}</div>
+      <div class="font-hand text-xl text-muted mt-2">${s.l}</div>
+    </div>`).join("");
+  return `
+  <section class="relative px-5 md:px-10 py-20 border-t border-border overflow-hidden">
+    ${scatterStars(6)}
+    <div class="max-w-6xl mx-auto relative z-10">
+      ${sectionTag("PART 01","从 0 到 1 · 非洲 WOW 工作室 BD 管线")}
+      <h2 class="font-brush text-4xl md:text-6xl mb-4 leading-tight">
+        从<span class="hl-cyan">公开名单</span>到<br class="md:hidden">
+        <span class="hl">可推进的合作管线</span>
+      </h2>
+      <p class="font-hand text-2xl text-muted mb-12 max-w-2xl">非洲市场公开信息有限，工作室展示的历史能力与实际可投入能力常常不一致。</p>
+
+      <!-- 初始判断 -->
+      <div class="doodle-card reveal mb-14">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="step-pill">01</span>
+          <span class="font-brush text-2xl">${initial.k}</span>
+        </div>
+        <p class="text-fg/85 leading-relaxed">${initial.body}</p>
+      </div>
+
+      <!-- 实际发现：三个缺口 -->
+      <div class="mb-14">
+        <h3 class="font-brush text-3xl md:text-4xl mb-6 flex items-center gap-3">
+          <span class="tag p">02</span> 实际发现 · 公开搜索存在三个缺口
+        </h3>
+        <div class="grid md:grid-cols-3 gap-5">${gaps}</div>
+      </div>
+
+      <!-- 调整方式：三栏水平 -->
+      <div class="mb-14">
+        <h3 class="font-brush text-3xl md:text-4xl mb-6 flex items-center gap-3">
+          <span class="tag c">03</span> 调整方式 · 按缺口补渠道
+        </h3>
+        <div class="grid md:grid-cols-3 gap-6">${adj}</div>
+      </div>
+
+      <!-- 阶段性成果 -->
+      <div class="doodle-card reveal">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="star-spin">${SVG.star("#FFD60A",24)}</span>
+          <span class="font-brush text-2xl">阶段性成果 / RESULT</span>
+          <span class="star-spin" style="animation-direction:reverse">${SVG.star("#FF4D8D",20)}</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">${stats}</div>
+        <div class="mt-6 font-hand text-lg text-muted text-center">
+          覆盖 <span class="hl">南非 · 尼日利亚 · 肯尼亚 · 加纳 · 埃塞俄比亚 · 塞内加尔 · 中非</span>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// ---------- LETI ----------
+function renderLeti(l){
+  const presets=l.presets.map(p=>`
+    <div class="doodle-card reveal">
+      <div class="font-hand text-xl text-primary mb-2">// ${p.k}</div>
+      <p class="text-fg/85 leading-relaxed">${p.body}</p>
+    </div>`).join("");
+  const questions=l.questions.map((q,i)=>`
+    <li class="flex gap-3 items-start reveal">
+      <span class="font-brush text-primary text-2xl flex-shrink-0">Q${i+1}.</span>
+      <span class="pt-1 text-fg/90">${q}</span>
+    </li>`).join("");
+  const phases=l.adjust1.phases.map((p,i)=>`
+    <div class="funnel-step reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="step-pill" style="background:${['#FFD60A','#FF4D8D','#4DE1FF'][i]}">${i+1}</span>
+        <span class="font-brush text-xl">${p.k}</span>
+      </div>
+      <p class="text-fg/80 text-sm leading-relaxed">${p.body}</p>
+    </div>`).join("");
+  return `
+  <section class="relative px-5 md:px-10 py-20 border-t border-border overflow-hidden">
+    <div class="max-w-6xl mx-auto relative z-10">
+      ${sectionTag("CASE STUDY","Leti Arts 合作案例")}
+      <h2 class="font-brush text-4xl md:text-6xl mb-4">
+        <span class="hl-pink">Leti Arts</span> · 从预设到调整
+      </h2>
+      <p class="font-hand text-2xl text-muted mb-12 max-w-2xl">${l.intro}</p>
+
+      <div class="mb-14">
+        <h3 class="font-brush text-3xl mb-6 flex items-center gap-3">
+          <span class="tag c">01</span> 作品拆解形成的预设
+        </h3>
+        <div class="grid md:grid-cols-3 gap-6">${presets}</div>
+      </div>
+
+      <div class="mb-14">
+        <h3 class="font-brush text-3xl mb-6 flex items-center gap-3">
+          <span class="tag p">02</span> 根据预设设计沟通问题
+        </h3>
+        <div class="doodle-card pink">
+          <ul class="space-y-4">${questions}</ul>
+        </div>
+      </div>
+
+      <div class="mb-14">
+        <h3 class="font-brush text-3xl mb-6 flex items-center gap-3">
+          <span class="tag l">03</span> 实际发现 · 能力偏差
+        </h3>
+        <div class="doodle-card lime reveal">
+          <p class="text-lg leading-relaxed">${l.finding}</p>
+        </div>
+      </div>
+
+      <div class="mb-14">
+        <h3 class="font-brush text-3xl mb-6 flex items-center gap-3">
+          <span class="tag y">04</span> ${l.adjust1.title}
+        </h3>
+        <div class="grid md:grid-cols-3 gap-4">${phases}</div>
+      </div>
+
+      <div class="mb-14">
+        <h3 class="font-brush text-3xl mb-6 flex items-center gap-3">
+          <span class="tag c">05</span> ${l.adjust2.title}
+        </h3>
+        <div class="doodle-card cyan reveal">
+          <p class="text-lg leading-relaxed mb-5">${l.adjust2.body}</p>
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="doodle-card lime">
+              <div class="font-brush text-xl mb-3">① ${l.adjust2.branch.trunk.k}</div>
+              <div class="flex flex-wrap gap-2">${l.adjust2.branch.trunk.items.map(i=>`<span class="tag c">${i}</span>`).join("")}</div>
+            </div>
+            <div class="doodle-card pink">
+              <div class="font-brush text-xl mb-3">② ${l.adjust2.branch.leaf.k}</div>
+              <div class="flex flex-wrap gap-2">${l.adjust2.branch.leaf.items.map(i=>`<span class="tag y">${i}</span>`).join("")}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doodle-card reveal relative">
+        <div class="absolute -top-4 -left-2 star-spin">${SVG.starBurst("#FFD60A",44)}</div>
+        <div class="font-brush text-2xl md:text-3xl mb-3 pl-10">个人 Learning ★</div>
+        <p class="text-lg leading-relaxed pl-10">${l.learning}</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+// ---------- YOUTH ----------
+function renderYouth(y){
+  const insights=y.insight.map((it,i)=>`
+    <div class="doodle-card ${['','pink','cyan'][i]} reveal">
+      <div class="font-brush text-2xl mb-2">${it.k}</div>
+      <p class="text-fg/85">${it.body}</p>
+    </div>`).join("");
+  const values=y.values.map((v,i)=>`
+    <div class="doodle-card ${v.c==='y'?'':v.c==='p'?'pink':v.c==='c'?'cyan':'lime'} reveal">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="tag ${v.c}">${v.k}</span>
+      </div>
+      <p class="text-fg/85 mt-2">${v.body}</p>
+    </div>`).join("");
+  const steps=y.strategy.steps.map((s,i)=>`
+    <div class="relative reveal">
+      <div class="doodle-card ${['','pink','cyan'][i]}">
+        <div class="font-brush text-primary text-6xl md:text-7xl mb-2">${s.n}</div>
+        <div class="font-brush text-2xl mb-3">${s.k}</div>
+        <p class="text-fg/85 leading-relaxed">${s.body}</p>
+      </div>
+      ${i<2?`<div class="hidden md:block absolute -right-6 top-16 z-10 w-12">${SVG.arrow("#FFD60A")}</div>`:''}
+    </div>`).join("");
+  const funnel=y.funnel.map((f,i)=>{
+    const colors=["#FFD60A","#FF4D8D","#4DE1FF","#B6FF3C","#F5F5F0"];
+    return `
+    <div class="funnel-step reveal" style="max-width:${100-i*8}%">
+      <div class="flex flex-wrap items-center gap-3 mb-1">
+        <span class="step-pill" style="background:${colors[i]};width:36px;height:36px;font-size:15px">${i+1}</span>
+        <span class="font-brush text-xl">${f.stage}</span>
+        <span class="font-hand text-lg text-muted">· ${f.mean}</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  return `
+  <section class="relative px-5 md:px-10 py-20 border-t border-border overflow-hidden">
+    ${scatterStars(10)}
+    <div class="max-w-6xl mx-auto relative z-10">
+      ${sectionTag("PART 02","年轻化课题")}
+      <h2 class="font-brush text-4xl md:text-6xl mb-4 leading-tight">
+        内容平台化时代，<br>
+        PUBG 如何吸引<span class="hl-pink">全球年轻用户</span>？
+      </h2>
+      <p class="font-hand text-2xl text-muted mb-14 max-w-3xl">起点不是"年轻人是否只喜欢轻量游戏"，而是他们发现和判断娱乐产品的方式发生了变化。</p>
+
+      <!-- insight -->
+      <div class="mb-16">
+        <h3 class="font-brush text-3xl mb-6">▍ 年轻用户的娱乐决策发生了什么变化</h3>
+        <div class="grid md:grid-cols-3 gap-6">${insights}</div>
+      </div>
+
+      <!-- values -->
+      <div class="mb-16">
+        <h3 class="font-brush text-3xl mb-3">▍ PUBG 能为年轻用户提供什么价值</h3>
+        <p class="font-hand text-xl text-muted mb-6">不是缺少适合的价值，而是不同价值 <span class="hl">被感知所需的时间不同</span>。</p>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">${values}</div>
+      </div>
+
+      <!-- strategy -->
+      <div class="mb-16">
+        <div class="text-center mb-8">
+          <div class="font-hand text-2xl text-muted mb-2">— 核心策略 —</div>
+          <h3 class="font-brush text-5xl md:text-7xl">
+            <span class="hl">${y.strategy.title.split('·')[0]}</span>
+            <span class="hl-pink">${y.strategy.title.split('·')[1]}</span>
+          </h3>
+          <p class="font-hand text-xl text-muted mt-4 max-w-2xl mx-auto">${y.strategy.sub}</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 md:gap-10 relative">${steps}</div>
+      </div>
+
+      <!-- conclusion (完整思路 放漏斗上面) -->
+      <div class="doodle-card reveal relative mb-10">
+        <div class="absolute -top-5 -right-3 floaty" style="--r:15deg">${SVG.starBurst("#FF4D8D",50)}</div>
+        <div class="font-brush text-2xl md:text-3xl mb-3 text-primary">☆ 完整思路</div>
+        <p class="text-lg md:text-xl leading-relaxed">${y.conclusion}</p>
+      </div>
+
+      <!-- funnel -->
+      <div class="mb-10">
+        <h3 class="font-brush text-3xl mb-3">▍ 完整漏斗</h3>
+        <p class="font-hand text-xl text-muted mb-6">不同手段解决哪一段漏斗</p>
+        <div class="space-y-3">${funnel}</div>
+      </div>
+
+      <!-- post download -->
+      <div class="mb-10">
+        <h3 class="font-brush text-3xl mb-6">▍ ${y.postDownload.title}</h3>
+        <div class="grid md:grid-cols-3 gap-5">
+          ${y.postDownload.items.map((it,i)=>`
+            <div class="doodle-card ${['','pink','cyan'][i]} reveal">
+              <div class="font-brush text-primary text-4xl mb-2">${String(i+1).padStart(2,'0')}</div>
+              <p class="text-fg/85 leading-relaxed">${it}</p>
+            </div>`).join("")}
+        </div>
+      </div>
+
+      <!-- signals -->
+      <div class="mb-4">
+        <h3 class="font-brush text-3xl mb-6">▍ ${y.signals.title}</h3>
+        <div class="grid md:grid-cols-2 gap-5">
+          ${y.signals.items.map((it,i)=>`
+            <div class="doodle-card ${['lime','','pink','cyan'][i]} reveal">
+              <div class="font-hand text-lg text-muted mb-1">现象</div>
+              <div class="font-brush text-xl mb-3">${it.sig}</div>
+              <div class="font-hand text-lg text-muted mb-1">原因 / 下一步</div>
+              <p class="text-fg/85 leading-relaxed">${it.act}</p>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// ---------- FOOTER ----------
+function renderFooter(p){
+  return `
+  <footer class="relative px-5 md:px-10 py-16 border-t border-border overflow-hidden">
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <div class="flex justify-center gap-4 mb-6">
+        <span class="star-spin">${SVG.star("#FFD60A",30)}</span>
+        <span class="star-spin" style="animation-direction:reverse">${SVG.star("#FF4D8D",30)}</span>
+        <span class="star-spin">${SVG.star("#4DE1FF",30)}</span>
+        <span class="star-spin" style="animation-direction:reverse">${SVG.star("#B6FF3C",30)}</span>
+      </div>
+      <div class="font-brush text-4xl md:text-6xl mb-4">Thank You !</div>
+      <p class="font-hand text-2xl text-muted mb-8">感谢聆听 · 期待你的反馈</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="tag y">${p.name}</span>
+        <span class="tag p">${p.en}</span>
+        <span class="tag c">PUBG MOBILE 非洲发行</span>
+      </div>
+      <div class="mt-10 font-mono text-xs text-muted">© 2026 · ${p.name} · PUBG MOBILE 非洲发行答辩</div>
+    </div>
+  </footer>`;
+}
+
+window.render = function(){
+  const d=window.appData;
+  const wrap=(id,html)=>html.replace(/^\s*<section /,`<section id="${id}" `).replace(/^\s*<footer /,`<footer id="${id}" `);
+  document.getElementById("app").innerHTML =
+    wrap("hero",renderHero(d.profile)) +
+    wrap("overview",renderOverview(d.overview)) +
+    wrap("part1",renderPart1(d.part1)) +
+    wrap("leti",renderLeti(d.leti)) +
+    wrap("youth",renderYouth(d.youth)) +
+    wrap("thanks",renderFooter(d.profile));
+};
+// /FILE:render.js
+
+// FILE:interactions.js
+window.initInteractions = function(){
+  /* ---- 滚动淡入 ---- */
+  const els = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{threshold:.05, rootMargin:"0px 0px -5% 0px"});
+  els.forEach(el=>io.observe(el));
+  setTimeout(()=>els.forEach(el=>el.classList.add("in")), 600);
+
+  /* ---- 自定义光标 ---- */
+  const dot=document.getElementById("cursor-dot"), ring=document.getElementById("cursor-ring");
+  const isTouch = matchMedia("(hover:none),(pointer:coarse)").matches;
+  if(dot && ring && !isTouch){
+    let mx=innerWidth/2,my=innerHeight/2, rx=mx,ry=my;
+    addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;
+      dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;});
+    const loop=()=>{ rx+=(mx-rx)*.18; ry+=(my-ry)*.18;
+      ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); };
+    loop();
+    const hoverSel="a,button,.doodle-card,.funnel-step,.tl-card,.gap-card,.collapsible .collapse-head,.pi";
+    document.addEventListener("mouseover",e=>{ if(e.target.closest(hoverSel)){dot.classList.add("hover");ring.classList.add("hover");}});
+    document.addEventListener("mouseout",e=>{ if(e.target.closest(hoverSel)){dot.classList.remove("hover");ring.classList.remove("hover");}});
+    addEventListener("mouseleave",()=>{dot.style.opacity=0;ring.style.opacity=0;});
+    addEventListener("mouseenter",()=>{dot.style.opacity=1;ring.style.opacity=1;});
+  }
+
+  /* ---- 滚动进度 + 回顶 + nav scrolled ---- */
+  const bar=document.getElementById("scroll-progress");
+  const nav=document.getElementById("nav");
+  const toTop=document.getElementById("to-top");
+  const onScroll=()=>{
+    const h=document.documentElement, sc=h.scrollTop, max=h.scrollHeight-h.clientHeight;
+    const p=max>0?(sc/max*100):0;
+    bar.style.width=p+"%";
+    nav.classList.toggle("scrolled", sc>40);
+    toTop.classList.toggle("show", sc>500);
+    // 视差
+    document.querySelectorAll(".mini-star").forEach((el,i)=>{
+      const speed=(i%5-2)*0.15;
+      el.style.setProperty("--p",(sc*speed)+"px");
+    });
+  };
+  addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  toTop.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+
+  /* ---- Nav ready + mobile toggle + active section ---- */
+  requestAnimationFrame(()=>nav.classList.add("ready"));
+  const toggle=document.getElementById("nav-toggle");
+  toggle.addEventListener("click",()=>nav.classList.toggle("open"));
+  nav.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+
+  const ids=["hero","overview","part1","leti","youth","thanks"];
+  const labels={hero:"Intro",overview:"Overview",part1:"BD 管线",leti:"Leti Arts",youth:"年轻化",thanks:"Thanks"};
+  // 页边指示器
+  const pi=document.createElement("div"); pi.className="page-indicator";
+  pi.innerHTML=ids.map(id=>`<span class="pi" data-id="${id}" data-label="${labels[id]}"></span>`).join("");
+  document.body.appendChild(pi);
+  pi.querySelectorAll(".pi").forEach(el=>el.addEventListener("click",()=>{
+    const t=document.getElementById(el.dataset.id); t && t.scrollIntoView({behavior:"smooth"});
+  }));
+
+  const secIO=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const id=en.target.id;
+        nav.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("active",a.dataset.nav===id));
+        pi.querySelectorAll(".pi").forEach(el=>el.classList.toggle("active",el.dataset.id===id));
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  ids.forEach(id=>{const el=document.getElementById(id); el && secIO.observe(el);});
+
+  /* ---- 可折叠：给每个 doodle-card（带标题）加折叠功能，跳过短卡片 ---- */
+  document.querySelectorAll("section .doodle-card").forEach(card=>{
+    // 找第一个像标题的元素
+    // 只处理"标题是卡片直接子节点"的情况，避免破坏内含 flex/grid 的复杂卡片
+    const head = Array.from(card.children).find(c=>c.classList && c.classList.contains("font-brush"));
+    if(!head) return;
+    const p = card.querySelector(":scope > p, :scope > ul");
+    if(!p) return;
+    // 只对够长的段落启用（>80 字），否则跳过
+    const txt=(p.textContent||"").trim();
+    if(txt.length<80) return;
+    // 跳过 hero 的 about me（保持展开）
+    card.classList.add("collapsible","open");
+    // 构造头部包装
+    const headRow=document.createElement("div");
+    headRow.className="collapse-head";
+    const btn=document.createElement("button");
+    btn.className="collapse-toggle";btn.type="button";btn.textContent="−";
+    btn.setAttribute("aria-label","展开/收起");
+    // 把 head 包裹进 collapse-head
+    head.parentNode.insertBefore(headRow, head);
+    headRow.appendChild(head);
+    headRow.appendChild(btn);
+    // 收集 head 之后的兄弟节点作为 body
+    const body=document.createElement("div"); body.className="collapse-body";
+    let node=headRow.nextSibling;
+    while(node){ const nx=node.nextSibling; body.appendChild(node); node=nx; }
+    card.appendChild(body);
+    headRow.addEventListener("click",(e)=>{
+      e.stopPropagation();
+      card.classList.toggle("open");
+      btn.textContent = card.classList.contains("open") ? "−" : "+";
+    });
+  });
+
+  /* ---- Hero 标题鼠标视差 ---- */
+  const hn=document.querySelector(".hero-name");
+  if(hn && !isTouch){
+    const hero=document.getElementById("hero");
+    hero && hero.addEventListener("mousemove",e=>{
+      const r=hero.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5;
+      const y=(e.clientY-r.top)/r.height-.5;
+      hn.style.textShadow=`${6+x*8}px ${6+y*8}px 0 #FFD60A, ${12+x*16}px ${12+y*16}px 0 #FF4D8D`;
+    });
+    hero && hero.addEventListener("mouseleave",()=>{
+      hn.style.textShadow="6px 6px 0 #FFD60A, 12px 12px 0 #FF4D8D";
+    });
+  }
+
+  /* ---- 键盘 ↑↓ 翻页 ---- */
+  addEventListener("keydown",e=>{
+    if(!["ArrowDown","ArrowUp","PageDown","PageUp"].includes(e.key)) return;
+    const cur=ids.findIndex(id=>{
+      const el=document.getElementById(id); if(!el) return false;
+      const r=el.getBoundingClientRect(); return r.top<=innerHeight*.5 && r.bottom>innerHeight*.3;
+    });
+    if(cur<0) return;
+    const dir=(e.key==="ArrowDown"||e.key==="PageDown")?1:-1;
+    const nx=Math.max(0,Math.min(ids.length-1,cur+dir));
+    if(nx!==cur){ e.preventDefault(); document.getElementById(ids[nx]).scrollIntoView({behavior:"smooth"}); }
+  });
+};
+// /FILE:interactions.js
+
+// FILE:main.js
+document.addEventListener("DOMContentLoaded",()=>{
+  window.render();
+  window.initInteractions();
+});
+// /FILE:main.js
+</script>
+</body>
+</html>
